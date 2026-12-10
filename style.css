@@ -460,6 +460,65 @@ body.nav-open .nav-toggle .fa-xmark { display: inline-block; }
 .ridge-back { opacity: .35; }
 .ridge-mid { opacity: .7; }
 
+/* --- TRACÉ FAÇON STRAVA ---
+   Le SVG couvre tout le <main>, au-dessus des fonds de section mais sous le contenu. */
+main { position: relative; }
+.trail {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+.trail-svg { position: absolute; top: 0; left: 0; overflow: visible; }
+.trail path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail-ghost { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 1 8; opacity: .35; }
+.trail-halo { stroke: var(--accent); stroke-width: 10; opacity: .1; }
+.trail-line { stroke: var(--accent); stroke-width: 3.5; opacity: .75; }
+.trail-start circle { fill: #2fb36a; stroke: #fff; stroke-width: 3; }
+.trail-finish line { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+.trail-finish rect { stroke: var(--text); stroke-width: 1; }
+.trail-runner-dot { fill: var(--accent); stroke: #fff; stroke-width: 3; }
+.trail-runner-halo {
+    fill: var(--accent);
+    opacity: .3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: runnerPulse 1.6s ease-out infinite;
+}
+@keyframes runnerPulse { from { transform: scale(.7); opacity: .45; } to { transform: scale(2.4); opacity: 0; } }
+.trail-km {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+.trail.is-moving .trail-km { opacity: 1; }
+.trail:not(.is-moving) .trail-runner { opacity: 0; }
+.trail-runner { transition: opacity .3s ease; }
+:root[data-theme="dark"] .trail-line { opacity: .85; }
+:root[data-theme="dark"] .trail-finish rect { stroke: #fff; }
+/* Le contenu passe au-dessus du tracé */
+main > section > .container { position: relative; z-index: 2; }
+@media (max-width: 720px) {
+    .trail-line { stroke-width: 2.5; opacity: .55; }
+    .trail-halo { stroke-width: 7; }
+    .trail-km { display: none; }
+}
+
 /* --- CHIFFRES CLÉS --- */
 .stats {
     position: relative;

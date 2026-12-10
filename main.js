@@ -440,6 +440,7 @@
                 r.style.transform = 'translate3d(0,' + (y * parseFloat(r.dataset.speed || 0)).toFixed(1) + 'px,0)';
             });
         }
+        updateTrail();
         ticking = false;
     }
     window.addEventListener('scroll', () => {
@@ -539,6 +540,140 @@
         dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     }
 
+
+
+    /* ---------- 12. TRACÉ FAÇON STRAVA ----------
+       Un itinéraire serpente dans les marges, d'une section à l'autre, du départ (sous les chiffres
+       clés) jusqu'à l'arrivée (la carte Contact). La partie parcourue se dessine au défilement,
+       avec un point « coureur » et la distance, comme le replay d'une activité. */
+    const trailBox = document.querySelector('.trail');
+    const TRAIL_KM = 21.1; // un semi-marathon pour toute la page
+    const trailState = { pts: [], lens: [], maxY: [], total: 0, mainTop: 0 };
+
+    function buildTrail() {
+        if (!trailBox) return;
+        const main = document.querySelector('main');
+        const svg = trailBox.querySelector('.trail-svg');
+        const W = main.clientWidth;
+        const H = main.scrollHeight;
+        const mainRect = main.getBoundingClientRect();
+        const mainTop = mainRect.top + window.scrollY;
+        const posOf = (el) => {
+            const r = el.getBoundingClientRect();
+            return { x: r.left - mainRect.left, y: r.top + window.scrollY - mainTop, w: r.width, h: r.height };
+        };
+
+        // Côtés du parcours : le milieu des marges sur grand écran, le bord sur mobile
+        const contentW = Math.min(1140, W);
+        const margin = (W - contentW) / 2;
+        const sideL = margin > 70 ? margin / 2 : 5;
+        const sideR = W - sideL;
+
+        // Points de passage
+        const stats = document.querySelector('.stats');
+        const finishCard = document.querySelector('.contact-card');
+        const sections = [...main.querySelectorAll(':scope > section.section')].filter((s) => s.id !== 'contact');
+        if (!stats || !finishCard || !sections.length) return;
+        const s0 = posOf(stats);
+        const start = [W / 2, s0.y + s0.h + 26];
+        const way = [start];
+        let left = true;
+        sections.forEach((s) => {
+            const p = posOf(s);
+            const x = left ? sideL : sideR;
+            // On longe la marge pendant la section et on traverse dans l'espace vide entre deux sections
+            way.push([x, p.y + 60], [x, p.y + p.h - 60]);
+            left = !left;
+        });
+        const f = posOf(finishCard);
+        const finish = [f.x + f.w * 0.5, f.y - 22];
+        way.push(finish);
+
+        // Courbes en S entre les points (tangentes verticales)
+        let d = 'M' + way[0][0] + ' ' + way[0][1];
+        for (let i = 1; i < way.length; i++) {
+            const [x0, y0] = way[i - 1];
+            const [x1, y1] = way[i];
+            const dy = (y1 - y0) / 2;
+            d += 'C' + x0 + ' ' + (y0 + dy) + ' ' + x1 + ' ' + (y1 - dy) + ' ' + x1 + ' ' + y1;
+        }
+
+        // Échantillonnage + petite "imprécision GPS" pour un rendu de vraie trace
+        const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        tmp.setAttribute('d', d);
+        svg.appendChild(tmp);
+        const smoothLen = tmp.getTotalLength();
+        const rand = seededRandom('strava-hugo');
+        const ph1 = rand() * 6.28, ph2 = rand() * 6.28;
+        const pts = [], lens = [], maxY = [];
+        let total = 0, prev = null, my = -Infinity;
+        for (let l = 0; l <= smoothLen; l += 7) {
+            const p = tmp.getPointAtLength(l);
+            const edge = Math.min(l, smoothLen - l) < 40 ? 0 : 1; // pas de bruit au départ et à l'arrivée
+            const wob = edge * (Math.sin(l / 37 + ph1) * 2.2 + Math.sin(l / 11 + ph2) * 0.9);
+            const q = [p.x + wob, p.y + wob * 0.4];
+            if (prev) total += Math.hypot(q[0] - prev[0], q[1] - prev[1]);
+            pts.push(q); lens.push(total);
+            my = Math.max(my, q[1]); maxY.push(my);
+            prev = q;
+        }
+        tmp.remove();
+        const line = 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+
+        svg.setAttribute('width', W);
+        svg.setAttribute('height', H);
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        ['.trail-ghost', '.trail-halo', '.trail-line'].forEach((sel) => svg.querySelector(sel).setAttribute('d', line));
+        ['.trail-halo', '.trail-line'].forEach((sel) => {
+            const el = svg.querySelector(sel);
+            el.style.strokeDasharray = total;
+        });
+        svg.querySelector('.trail-start').setAttribute('transform', 'translate(' + start[0] + ' ' + start[1] + ')');
+        svg.querySelector('.trail-finish').setAttribute('transform', 'translate(' + finish[0] + ' ' + finish[1] + ')');
+
+        Object.assign(trailState, { pts, lens, maxY, total, mainTop });
+        updateTrail();
+    }
+
+    function updateTrail() {
+        if (!trailBox || !trailState.total) return;
+        const { pts, lens, maxY, total, mainTop } = trailState;
+        const svg = trailBox.querySelector('.trail-svg');
+        const km = trailBox.querySelector('.trail-km');
+
+        // La pointe du tracé suit un repère situé aux 2/3 de l'écran
+        let i;
+        if (reduceMotion) {
+            i = pts.length - 1;
+        } else {
+            const target = window.scrollY + window.innerHeight * 0.66 - mainTop;
+            let lo = 0, hi = pts.length - 1;
+            while (lo < hi) { const mid = (lo + hi) >> 1; if (maxY[mid] < target) lo = mid + 1; else hi = mid; }
+            i = lo;
+        }
+        const done = lens[i];
+        const off = Math.max(0, total - done);
+        svg.querySelector('.trail-line').style.strokeDashoffset = off;
+        svg.querySelector('.trail-halo').style.strokeDashoffset = off;
+
+        const [x, y] = pts[i];
+        svg.querySelector('.trail-runner').setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
+        const moving = !reduceMotion && done > 20 && i < pts.length - 1;
+        trailBox.classList.toggle('is-moving', moving);
+        const dist = (done / total) * TRAIL_KM;
+        km.textContent = dist.toLocaleString(currentLang === 'en' ? 'en-US' : 'fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km';
+        const W = trailBox.clientWidth;
+        const toRight = x < W - 110;
+        km.style.transform = 'translate(' + (toRight ? x + 14 : x - 14 - km.offsetWidth).toFixed(0) + 'px,' + (y - 11).toFixed(0) + 'px)';
+    }
+
+    // Reconstruit le tracé quand la mise en page change (redimensionnement, filtres, langue...)
+    let trailTimer = null;
+    const scheduleTrail = () => { clearTimeout(trailTimer); trailTimer = setTimeout(buildTrail, 150); };
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleTrail).observe(document.querySelector('main'));
+    window.addEventListener('resize', scheduleTrail);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleTrail);
+    window.addEventListener('load', scheduleTrail);
 
     /* ---------- DÉMARRAGE ---------- */
     document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear(); });
