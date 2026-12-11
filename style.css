@@ -360,9 +360,10 @@ body.nav-open .nav-toggle .fa-xmark { display: inline-block; }
     position: absolute;
     inset: -8% 0 0 0;
     background:
-        linear-gradient(180deg, rgba(8, 14, 26, .62) 0%, rgba(8, 14, 26, .3) 45%, rgba(8, 14, 26, .55) 100%),
+        linear-gradient(180deg, rgba(8, 14, 26, .70) 0%, rgba(8, 14, 26, .42) 45%, rgba(8, 14, 26, .65) 100%),
         url('assets/images/image-accueil.jpg') center 40% / cover no-repeat;
     will-change: transform;
+    filter: brightness(.85) saturate(.85) contrast(1.05);
 }
 
 .hero-content {
@@ -424,24 +425,6 @@ body.nav-open .nav-toggle .fa-xmark { display: inline-block; }
     gap: 14px;
 }
 
-.scroll-hint {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    bottom: clamp(150px, 23vw, 250px);
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    color: rgba(255, 255, 255, .85);
-    text-decoration: none;
-    font-family: var(--font-display);
-    font-size: .9rem;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-}
-.scroll-hint i { animation: bob 1.8s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(6px); } }
 
 /* Crêtes en bas du hero : se fondent dans la couleur de la page */
@@ -945,6 +928,34 @@ main > section > .container { position: relative; z-index: 2; }
     letter-spacing: .06em;
 }
 .cover-summit .halo { fill: var(--surface); opacity: .75; }
+
+/* Couverture avec image (data-img sur la carte) */
+.cover-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .8s var(--ease);
+}
+.project-card:hover .cover-img { transform: scale(1.05); }
+/* photo : capture d'écran qui remplit le cadre */
+.fit-photo { background: var(--surface); }
+/* logo : centré sur fond blanc, quel que soit le thème */
+.fit-logo { background: #fff; }
+.fit-logo .cover-img {
+    object-fit: contain;
+    object-position: center;
+    padding: 26px 34px;
+}
+/* doc : page entière visible sur un fond teinté */
+.fit-doc .cover-img {
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .25));
+}
 
 .cover-icon {
     position: absolute;

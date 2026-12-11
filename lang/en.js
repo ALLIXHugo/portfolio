@@ -28,7 +28,6 @@ window.I18N.en = {
     "heroRotate": "reliable databases|local AI tools|useful dashboards|data pipelines",
     "heroButton": "Discover my projects",
     "heroButton2": "Get in touch",
-    "heroScroll": "Scroll",
 
     "stat1Label": "years of Computer Science degree",
     "stat2Label": "projects delivered",

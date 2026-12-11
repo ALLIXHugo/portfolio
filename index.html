@@ -25,7 +25,7 @@
         <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
-        <link rel="stylesheet" href="style.css?v=7">
+        <link rel="stylesheet" href="style.css?v=8">
     </head>
     <body>
 
@@ -112,11 +112,6 @@
                     <svg class="ridge ridge-mid" data-speed="0.1" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 240 L120 190 L200 225 L300 170 L390 215 L480 185 L580 235 L690 165 L780 210 L860 190 L960 240 L1060 175 L1150 215 L1250 180 L1340 225 L1440 195 L1440 320 L0 320Z"/></svg>
                     <svg class="ridge ridge-front" data-speed="0.04" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 285 L140 250 L260 275 L380 240 L520 280 L650 255 L780 285 L900 248 L1030 278 L1160 252 L1300 282 L1440 258 L1440 320 L0 320Z"/></svg>
                 </div>
-
-                <a href="#a-propos" class="scroll-hint" aria-label="Défiler">
-                    <span data-key="heroScroll">Défiler</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </a>
             </section>
 
             <!-- ===================== CHIFFRES ===================== -->
@@ -275,25 +270,10 @@
                     <!--
                         Chaque carte : data-category (filtres), data-tone (couleur), data-icon (icône Font Awesome),
                         data-year (repère sur la couverture), data-seed (forme du relief, change-la pour un autre dessin).
+                        data-img (image de couverture, sinon relief généré) et data-fit : photo (remplit le cadre),
+                        logo (logo centré sur fond blanc) ou doc (page entière visible, ex. une couverture de rapport).
                     -->
                     <div class="portfolio-grid">
-
-                        <article class="project-card fade-in" data-category="data dev web" data-tone="data" data-icon="fa-hospital" data-year="2026" data-seed="hopital-manche">
-                            <div class="project-cover">
-                                <span class="cover-tag"><i class="fa-solid fa-briefcase"></i><span data-key="tagCompany">Entreprise</span></span>
-                            </div>
-                            <div class="project-body">
-                                <p class="project-meta"><span data-key="project7Date">Avril - Juin 2026</span> · <span data-key="project7Type">Application web / BI</span></p>
-                                <h3 data-key="project7Title">Plateforme BI hospitalière</h3>
-                                <p class="project-desc" data-key="project7Subtitle">Développement d'un module décisionnel pour la DSI de l'Hôpital Privé de la Manche : entrepôt de données PostgreSQL, scripts ETL en Python et tableaux de bord Vue.js / Chart.js intégrés à une application Symfony.</p>
-                                <p class="tech-list" data-key="project7Tech">Python, PostgreSQL, Docker, Symfony, Vue.js, Chart.js</p>
-                                <p class="project-context"><i class="fa-solid fa-hospital-user"></i><span data-key="project7Context">Stage de 2e année de BUT</span></p>
-                                <div class="project-actions">
-                                    <button class="btn btn-ghost js-details" type="button" data-key="detailsButton">Détails</button>
-                                    <span class="private-label"><i class="fa-solid fa-lock"></i><span data-key="privateLabel">Projet confidentiel</span></span>
-                                </div>
-                            </div>
-                        </article>
 
                         <article class="project-card fade-in" data-category="data dev" data-tone="ai" data-icon="fa-microchip" data-year="2026" data-seed="dgx-veille">
                             <div class="project-cover">
@@ -312,7 +292,24 @@
                             </div>
                         </article>
 
-                        <article class="project-card fade-in" data-category="web dev" data-tone="other" data-icon="fa-shield-halved" data-year="2026" data-seed="cryptodrive">
+                        <article class="project-card fade-in" data-category="data dev web" data-tone="data" data-icon="fa-hospital" data-year="2026" data-seed="hopital-manche" data-img="assets/images/logo-hpm.png" data-fit="logo">
+                            <div class="project-cover">
+                                <span class="cover-tag"><i class="fa-solid fa-briefcase"></i><span data-key="tagCompany">Entreprise</span></span>
+                            </div>
+                            <div class="project-body">
+                                <p class="project-meta"><span data-key="project7Date">Avril - Juin 2026</span> · <span data-key="project7Type">Application web / BI</span></p>
+                                <h3 data-key="project7Title">Plateforme BI hospitalière</h3>
+                                <p class="project-desc" data-key="project7Subtitle">Développement d'un module décisionnel pour la DSI de l'Hôpital Privé de la Manche : entrepôt de données PostgreSQL, scripts ETL en Python et tableaux de bord Vue.js / Chart.js intégrés à une application Symfony.</p>
+                                <p class="tech-list" data-key="project7Tech">Python, PostgreSQL, Docker, Symfony, Vue.js, Chart.js</p>
+                                <p class="project-context"><i class="fa-solid fa-hospital-user"></i><span data-key="project7Context">Stage de 2e année de BUT</span></p>
+                                <div class="project-actions">
+                                    <button class="btn btn-ghost js-details" type="button" data-key="detailsButton">Détails</button>
+                                    <span class="private-label"><i class="fa-solid fa-lock"></i><span data-key="privateLabel">Projet confidentiel</span></span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card fade-in" data-category="web dev" data-tone="other" data-icon="fa-shield-halved" data-year="2026" data-seed="cryptodrive" data-img="assets/images/image-crypto.png">
                             <div class="project-cover"></div>
                             <div class="project-body">
                                 <p class="project-meta"><span data-key="project9Date">Mars 2026</span> · <span data-key="project9Type">Application web sécurisée</span></p>
@@ -327,7 +324,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card fade-in" data-category="web data dev" data-tone="web" data-icon="fa-paw" data-year="2025" data-seed="hunimalis">
+                        <article class="project-card fade-in" data-category="web data dev" data-tone="web" data-icon="fa-paw" data-year="2025" data-seed="hunimalis" data-img="assets/images/image-projet-hunimalis.png" data-fit="logo">
                             <div class="project-cover"></div>
                             <div class="project-body">
                                 <p class="project-meta"><span data-key="project4Date">Oct. 2025 - Jan. 2026</span> · <span data-key="project4Type">Site web</span></p>
@@ -342,7 +339,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card fade-in" data-category="web" data-tone="dev" data-icon="fa-mountain-sun" data-year="2025" data-seed="portfolio">
+                        <article class="project-card fade-in" data-category="web" data-tone="dev" data-icon="fa-mountain-sun" data-year="2025" data-seed="portfolio" data-img="assets/images/image-projet-portfolio.png" data-fit="photo">
                             <div class="project-cover"></div>
                             <div class="project-body">
                                 <p class="project-meta"><span data-key="project3Date">Oct. 2025</span> · <span data-key="project3Type">Site web</span></p>
@@ -357,7 +354,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card fade-in" data-category="dev data" data-tone="other" data-icon="fa-wine-bottle" data-year="2025" data-seed="nicolas">
+                        <article class="project-card fade-in" data-category="dev data" data-tone="other" data-icon="fa-wine-bottle" data-year="2025" data-seed="nicolas" data-img="assets/images/image-projet-nicolas.jpg" data-fit="logo">
                             <div class="project-cover"></div>
                             <div class="project-body">
                                 <p class="project-meta"><span data-key="project2Date">Mai - Juin 2025</span> · <span data-key="project2Type">Application de bureau</span></p>
@@ -372,7 +369,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card fade-in" data-category="data" data-tone="data" data-icon="fa-database" data-year="2025" data-seed="sae204-bdd">
+                        <article class="project-card fade-in" data-category="data" data-tone="data" data-icon="fa-database" data-year="2025" data-seed="sae204-bdd" data-img="assets/images/image-projet-bd.png" data-fit="photo">
                             <div class="project-cover"></div>
                             <div class="project-body">
                                 <p class="project-meta"><span data-key="project5Date">Avril - Juin 2025</span> · <span data-key="project5Type">Base de données</span></p>
@@ -387,7 +384,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card fade-in" data-category="dev" data-tone="dev" data-icon="fa-gamepad" data-year="2024" data-seed="chicken-catch">
+                        <article class="project-card fade-in" data-category="dev" data-tone="dev" data-icon="fa-gamepad" data-year="2024" data-seed="chicken-catch" data-img="assets/images/image-projet-poule.png" data-fit="photo">
                             <div class="project-cover"></div>
                             <div class="project-body">
                                 <p class="project-meta"><span data-key="project1Date">Nov. - Déc. 2024</span> · <span data-key="project1Type">Jeu vidéo</span></p>
@@ -402,7 +399,7 @@
                             </div>
                         </article>
 
-                        <article class="project-card fade-in" data-category="autre" data-tone="other" data-icon="fa-compact-disc" data-year="2024" data-seed="vm-ubuntu">
+                        <article class="project-card fade-in" data-category="autre" data-tone="other" data-icon="fa-compact-disc" data-year="2024" data-seed="vm-ubuntu" data-img="assets/images/image-projet-VM.png" data-fit="doc">
                             <div class="project-cover"></div>
                             <div class="project-body">
                                 <p class="project-meta"><span data-key="project6Date">Oct. - Nov. 2024</span> · <span data-key="project6Type">Guide d'installation</span></p>
@@ -553,7 +550,7 @@
 
         <footer class="site-footer">
             <svg class="footer-profile" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L0 44 L80 36 L150 40 L240 22 L300 30 L380 12 L440 26 L520 18 L600 34 L680 20 L760 28 L840 8 L920 24 L1000 16 L1080 30 L1160 20 L1240 32 L1320 24 L1440 38 L1440 60Z"/></svg>
-            <p>&copy; <span class="js-year">2026</span> Hugo ALLIX</p>
+            <p>&copy; <span class="js-year">2026</span> Hugo ALLIX.</p>
         </footer>
 
         <a href="#accueil" class="back-to-top" data-aria-key="ariaTop" aria-label="Retour au sommet">
@@ -576,9 +573,9 @@
             </div>
         </dialog>
 
-        <script src="assets/gr20.js?v=7"></script>
-        <script src="lang/fr.js?v=7"></script>
-        <script src="lang/en.js?v=7"></script>
-        <script src="main.js?v=7"></script>
+        <script src="assets/gr20.js?v=8"></script>
+        <script src="lang/fr.js?v=8"></script>
+        <script src="lang/en.js?v=8"></script>
+        <script src="main.js?v=8"></script>
     </body>
 </html>

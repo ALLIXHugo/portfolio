@@ -28,7 +28,6 @@ window.I18N.fr = {
     "heroRotate": "des bases de données fiables|des outils d'IA en local|des tableaux de bord utiles|des pipelines de données",
     "heroButton": "Découvrir mes projets",
     "heroButton2": "Me contacter",
-    "heroScroll": "Défiler",
 
     "stat1Label": "ans de BUT Informatique",
     "stat2Label": "projets réalisés",

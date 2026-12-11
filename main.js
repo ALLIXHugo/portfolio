@@ -222,7 +222,19 @@
         // Couvertures des projets
         document.querySelectorAll('.project-card').forEach((card) => {
             const cover = card.querySelector('.project-cover');
-            if (!cover || cover.querySelector('.cover-topo')) return;
+            if (!cover || cover.querySelector('.cover-topo, .cover-img')) return;
+            // Image fournie : on l'affiche à la place du relief généré
+            if (card.dataset.img) {
+                const img = document.createElement('img');
+                img.className = 'cover-img';
+                img.src = card.dataset.img;
+                img.alt = '';
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                cover.classList.add('has-img', 'fit-' + (card.dataset.fit || 'photo'));
+                cover.prepend(img);
+                return;
+            }
             const svg = topoSVG({
                 seed: card.dataset.seed || card.querySelector('h3').textContent,
                 w: 400, h: 170, cols: 70, rows: 30, levels: 13, peaks: 3,
@@ -508,7 +520,10 @@
     function openProject(card) {
         if (!dialog || typeof dialog.showModal !== 'function') return;
         dialog.dataset.tone = card.dataset.tone || 'dev';
-        dialog.querySelector('.dialog-cover').innerHTML = card.querySelector('.project-cover').innerHTML;
+        const cardCover = card.querySelector('.project-cover');
+        const dialogCover = dialog.querySelector('.dialog-cover');
+        dialogCover.innerHTML = cardCover.innerHTML;
+        dialogCover.className = cardCover.className.replace('project-cover', 'dialog-cover');
         dialog.querySelector('.dialog-meta').innerHTML = card.querySelector('.project-meta').innerHTML;
         dialog.querySelector('#dialog-title').innerHTML = card.querySelector('h3').innerHTML;
         dialog.querySelector('.dialog-desc').innerHTML = card.querySelector('.project-desc').innerHTML;
