@@ -180,6 +180,5 @@ window.I18N.en = {
 
     "contactHeadline": "Shall we walk part of the trail together?",
     "contactIntro": "An opportunity, a data or AI project, a question about my background: drop me a line.",
-    "contactButton": "Send me an email",
-    "footerText": "Designed and hand-coded in HTML, CSS and JavaScript."
+    "contactButton": "Send me an email"
 };

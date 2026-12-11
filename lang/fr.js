@@ -180,6 +180,5 @@ window.I18N.fr = {
 
     "contactHeadline": "On fait un bout de chemin ensemble ?",
     "contactIntro": "Une opportunité, un projet data ou IA, une question sur mon parcours : écrivez-moi.",
-    "contactButton": "Envoyez-moi un email",
-    "footerText": "Conçu et codé à la main en HTML, CSS et JavaScript."
+    "contactButton": "Envoyez-moi un email"
 };
