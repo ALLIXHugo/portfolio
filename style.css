@@ -361,7 +361,7 @@ body.nav-open .nav-toggle .fa-xmark { display: inline-block; }
     inset: -8% 0 0 0;
     background:
         linear-gradient(180deg, rgba(8, 14, 26, .70) 0%, rgba(8, 14, 26, .42) 45%, rgba(8, 14, 26, .65) 100%),
-        url('assets/images/image-accueil.jpg') center 40% / cover no-repeat;
+        url('assets/images/image-accueil.jpg') 28% 40% / cover no-repeat;
     will-change: transform;
     filter: brightness(.85) saturate(.85) contrast(1.05);
 }
